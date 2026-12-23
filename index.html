@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOT</title>
+<style>
+body{font-family:Arial;background:#bcbcbc;color:#222;padding:18px}
+header{background:#444;color:white;padding:25px;border-radius:20px}
+h1{font-size:42px;margin:0}
+button,select{font-size:17px;padding:14px;border:0;border-radius:12px}
+select{width:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+button{background:#eee;color:#222;cursor:pointer}
+#content{background:#eee;border-radius:16px;padding:16px}
+.word{padding:5px;margin:2px;background:#ddd}
+</style>
+</head>
+<body>
+<header><h1>MOT</h1>My Own Tutor</header>
+<h2>Choose your level</h2>
+<select id="level"></select>
+<div class="grid" id="menu"></div>
+<section id="content">Welcome to MOT!</section>
+<script>
+const levels=["4.0","4.5","5.0","5.5","6.0",
+"6.5","7.0","7.5","8.0","8.5","9.0"];
+const sections=["Movies","Cartoons","Grammar",
+"Listening","Speaking","Writing","Books",
+"Vocabulary","Tests"];
+const level=document.getElementById("level");
+const content=document.getElementById("content");
+levels.forEach(n=>level.add(new Option("IELTS "+n,n)));
+sections.forEach(s=>{
+let b=document.createElement("button");
+b.textContent=s;
+b.onclick=()=>openSection(s);
+document.getElementById("menu").append(b);
+});
+function openSection(s){
+content.innerHTML="<h2>"+s+" — "+level.value+"</h2>";
+if(s==="Vocabulary"){
+let words={learn:"o‘rganmoq",book:"kitob",
+improve:"yaxshilamoq",speak:"gapirmoq"};
+Object.keys(words).forEach(w=>{
+let b=document.createElement("button");
+b.className="word";
+b.textContent=w;
+b.onclick=()=>b.textContent=w+" — "+words[w];
+content.append(b);
+});
+}else if(s==="Grammar"){
+content.innerHTML+="<h3>Present Simple</h3><p>Doimiy ishlar uchun ishlatiladi.</p><p>I study English every day.</p>";
+}else if(s==="Tests"){
+content.innerHTML+="<p>She ___ English.</p><button onclick=\"this.textContent='Correct!'\">speaks</button>";
+}else{
+content.innerHTML+="<p>Coming soon</p>";
+}
+}
+</script>
+</body>
+</html>
